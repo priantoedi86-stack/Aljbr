@@ -1,0 +1,1299 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detektif Aljabar - Misi Mengungkap Kode Rahasia</title>
+    <!-- Tailwind CSS CDN for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+            /* Multi-layer colorful gradient mesh background */
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.22) 0px, transparent 45%),
+                radial-gradient(at 100% 0%, rgba(217, 70, 239, 0.2) 0px, transparent 45%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.18) 0px, transparent 45%),
+                radial-gradient(at 0% 100%, rgba(245, 158, 11, 0.22) 0px, transparent 45%),
+                radial-gradient(at 50% 50%, rgba(14, 165, 233, 0.12) 0px, transparent 60%),
+                radial-gradient(#334155 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+            background-attachment: fixed;
+        }
+
+        .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Glassmorphism Detective Cards */
+        .detective-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.6), 0 0 15px rgba(255, 255, 255, 0.03);
+        }
+
+        .gold-border {
+            border-color: #f59e0b;
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.35);
+        }
+
+        .pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.96; transform: scale(1.02); }
+        }
+
+        /* Floating background elements */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-amber-500 selection:text-slate-900 relative">
+
+    <!-- FLOATING GLOWING AMBIENT BACKGROUND ORBS -->
+    <div class="glow-orb w-96 h-96 bg-indigo-600/30 -top-20 -left-20"></div>
+    <div class="glow-orb w-96 h-96 bg-fuchsia-600/25 top-1/3 -right-20"></div>
+    <div class="glow-orb w-96 h-96 bg-amber-500/20 -bottom-20 left-1/4"></div>
+    <div class="glow-orb w-80 h-80 bg-emerald-500/20 bottom-10 right-10"></div>
+
+    <!-- TOP NAVBAR / HEADER -->
+    <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-lg border-b border-slate-800/80 px-4 py-3 shadow-lg">
+        <div class="max-w-6xl mx-auto flex items-center justify-between relative z-10">
+            <!-- Logo & Title -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showScreen('home-screen')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500/30 to-rose-500/30 border border-amber-400/40 flex items-center justify-center text-amber-400 font-bold text-xl shadow-md">
+                    🕵️‍♂️
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-lg leading-none bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent">DETEKTIF ALJABAR</h1>
+                    <p class="text-xs text-slate-400">SMP Kelas 7 • Edi Prianto, S.Pd</p>
+                </div>
+            </div>
+
+            <!-- Stats & Sound Toggle -->
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center gap-4 bg-slate-900/90 px-4 py-1.5 rounded-full border border-slate-700/80 text-sm shadow-inner">
+                    <div class="flex items-center gap-1.5">
+                        <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+                        <span id="nav-score" class="font-bold text-amber-400">0</span> Poin
+                    </div>
+                    <div class="w-px h-4 bg-slate-700"></div>
+                    <div class="flex items-center gap-1.5">
+                        <i data-lucide="award" class="w-4 h-4 text-emerald-400"></i>
+                        <span id="nav-badge" class="text-xs font-semibold text-slate-300">Pemula</span>
+                    </div>
+                </div>
+
+                <button id="sound-btn" onclick="toggleSound()" class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:bg-slate-800 text-slate-300 transition shadow-md" title="Aktifkan/Matikan Suara">
+                    <i data-lucide="volume-2" id="sound-icon" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-6 flex flex-col justify-center relative z-10">
+
+        <!-- SCREEN: HOMEPAGE -->
+        <section id="home-screen" class="screen-view space-y-8 py-6">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 via-purple-500/20 to-cyan-500/20 border border-amber-400/40 text-amber-300 text-sm font-semibold mb-1 shadow-md">
+                    <i data-lucide="search" class="w-4 h-4 text-amber-400"></i> Misi Rahasia Matematika
+                </div>
+                <h1 class="font-heading text-4xl sm:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-rose-400 tracking-tight drop-shadow-sm">
+                    DETEKTIF ALJABAR
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto font-medium">
+                    Ungkap Kode Rahasia Aljabar, Selesaikan Kasus Misteri, dan Raih Gelar Master Detektif!
+                </p>
+                <div class="text-sm text-slate-400">
+                    Dirancang oleh: <span class="text-amber-400 font-semibold">Edi Prianto, S.Pd</span>
+                </div>
+            </div>
+
+            <!-- Hero Illustration & Action Buttons -->
+            <div class="grid md:grid-cols-12 gap-6 items-center">
+                <!-- Illustration Box -->
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative w-64 h-64 sm:w-72 sm:h-72 detective-card rounded-3xl p-6 flex flex-col items-center justify-center border-2 border-amber-400/40 gold-glow pulse-slow">
+                        <div class="text-8xl mb-4 drop-shadow-lg">🕵️‍♂️</div>
+                        <div class="absolute -bottom-3 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 px-5 py-1 rounded-full font-bold text-xs uppercase tracking-wider shadow-lg">
+                            Markas Investigasi
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button onclick="startMission()" class="col-span-1 sm:col-span-2 p-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-lg flex items-center justify-center gap-3 shadow-lg shadow-amber-500/25 transition transform active:scale-95">
+                        <i data-lucide="play" class="w-6 h-6 fill-current"></i> MULAI MISI UTAMA
+                    </button>
+                    
+                    <button onclick="showScreen('materi-screen')" class="p-4 rounded-2xl detective-card hover:bg-slate-800/90 text-slate-200 font-semibold flex items-center gap-3 border border-indigo-500/30 transition transform active:scale-95 group">
+                        <div class="p-2.5 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/30 group-hover:bg-blue-500/30"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+                        <div class="text-left">
+                            <div class="font-bold text-blue-300">MODUL MATERI</div>
+                            <div class="text-xs text-slate-400">Pelajari Dasar Aljabar</div>
+                        </div>
+                    </button>
+
+                    <button onclick="showScreen('quiz-screen')" class="p-4 rounded-2xl detective-card hover:bg-slate-800/90 text-slate-200 font-semibold flex items-center gap-3 border border-emerald-500/30 transition transform active:scale-95 group">
+                        <div class="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 group-hover:bg-emerald-500/30"><i data-lucide="zap" class="w-5 h-5"></i></div>
+                        <div class="text-left">
+                            <div class="font-bold text-emerald-300">KUIS KILAT</div>
+                            <div class="text-xs text-slate-400">Uji 10 Soal Cepat</div>
+                        </div>
+                    </button>
+
+                    <button onclick="showScreen('hots-screen')" class="p-4 rounded-2xl detective-card hover:bg-slate-800/90 text-slate-200 font-semibold flex items-center gap-3 border border-purple-500/30 transition transform active:scale-95 group">
+                        <div class="p-2.5 rounded-xl bg-purple-500/20 text-purple-400 border border-purple-500/30 group-hover:bg-purple-500/30"><i data-lucide="file-question" class="w-5 h-5"></i></div>
+                        <div class="text-left">
+                            <div class="font-bold text-purple-300">KASUS HOTS</div>
+                            <div class="text-xs text-slate-400">Tantangan Studi Kasus</div>
+                        </div>
+                    </button>
+
+                    <button onclick="showScreen('lkpd-screen')" class="p-4 rounded-2xl detective-card hover:bg-slate-800/90 text-slate-200 font-semibold flex items-center gap-3 border border-rose-500/30 transition transform active:scale-95 group">
+                        <div class="p-2.5 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/30 group-hover:bg-rose-500/30"><i data-lucide="clipboard-list" class="w-5 h-5"></i></div>
+                        <div class="text-left">
+                            <div class="font-bold text-rose-300">LKPD DIGITAL</div>
+                            <div class="text-xs text-slate-400">Lembar Kerja Siswa</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Petunjuk Modal Button -->
+            <div class="text-center pt-4">
+                <button onclick="openModal('guide-modal')" class="inline-flex items-center gap-2 text-slate-400 hover:text-amber-400 text-sm font-medium transition">
+                    <i data-lucide="help-circle" class="w-4 h-4"></i> Petunjuk Permainan & Pembelajaran
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN: MATERI PEMBELAJARAN -->
+        <section id="materi-screen" class="screen-view hidden space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="font-heading text-2xl font-bold text-amber-400">🔍 Modul Rahasia Aljabar</h2>
+                    <p class="text-sm text-slate-400">Ringkasan Konsep Dasar Sebelum Memulai Investigasi</p>
+                </div>
+                <button onclick="showScreen('home-screen')" class="px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 text-sm font-semibold flex items-center gap-2 border border-slate-700">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Kartu 1 -->
+                <div class="detective-card p-6 rounded-2xl space-y-3 border-l-4 border-l-amber-500">
+                    <h3 class="font-heading font-bold text-lg text-amber-300">1. Pengertian & Anatomi Aljabar</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Aljabar adalah cabang matematika yang menggunakan simbol/huruf untuk mewakili angka atau nilai yang belum diketahui.
+                    </p>
+                    <div class="bg-slate-950/80 p-4 rounded-xl font-mono text-center text-lg border border-slate-800">
+                        <span class="text-rose-400 font-bold" title="Koefisien">5</span><span class="text-emerald-400 font-bold" title="Variabel">x</span> + <span class="text-amber-400 font-bold" title="Konstanta">2</span>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+                        <li><b class="text-emerald-400">Variabel:</b> Huruf pengganti nilai (contoh: x, a, y).</li>
+                        <li><b class="text-rose-400">Koefisien:</b> Angka di depan variabel (contoh: 5).</li>
+                        <li><b class="text-amber-400">Konstanta:</b> Angka mandiri tanpa variabel (contoh: 2).</li>
+                        <li><b>Suku:</b> Bagian aljabar yang dipisahkan oleh tanda + atau - (contoh: 5x dan 2).</li>
+                    </ul>
+                </div>
+
+                <!-- Kartu 2 -->
+                <div class="detective-card p-6 rounded-2xl space-y-3 border-l-4 border-l-blue-500">
+                    <h3 class="font-heading font-bold text-lg text-blue-300">2. Pengelompokan Suku</h3>
+                    <ul class="text-xs text-slate-300 space-y-2">
+                        <li class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+                            <b>Monomial (Suku Satu):</b> Hanya 1 suku. Contoh: 3x, -7a²
+                        </li>
+                        <li class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+                            <b>Binomial (Suku Dua):</b> Terdiri dari 2 suku. Contoh: 2x + 5, a - b
+                        </li>
+                        <li class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+                            <b>Trinomial (Suku Tiga):</b> Terdiri dari 3 suku. Contoh: x² + 3x - 4
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kartu 3 -->
+                <div class="detective-card p-6 rounded-2xl space-y-3 border-l-4 border-l-emerald-500">
+                    <h3 class="font-heading font-bold text-lg text-emerald-300">3. Suku Sejenis vs Tidak Sejenis</h3>
+                    <p class="text-xs text-slate-300">
+                        <b>Suku Sejenis:</b> Suku yang memiliki variabel DAN pangkat variabel yang sama persis!
+                    </p>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="bg-emerald-950/40 p-3 rounded-xl border border-emerald-800/50">
+                            <span class="text-emerald-400 font-bold block mb-1">✅ Sejenis:</span>
+                            • 5x dan 7x<br>
+                            • 2a² dan -3a²
+                        </div>
+                        <div class="bg-rose-950/40 p-3 rounded-xl border border-rose-800/50">
+                            <span class="text-rose-400 font-bold block mb-1">❌ Tidak Sejenis:</span>
+                            • 4y dan 7x (beda huruf)<br>
+                            • 3x² dan 5x (beda pangkat)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu 4 -->
+                <div class="detective-card p-6 rounded-2xl space-y-3 border-l-4 border-l-purple-500">
+                    <h3 class="font-heading font-bold text-lg text-purple-300">4. Operasi Penjumlahan & Pengurangan</h3>
+                    <p class="text-xs text-slate-300">
+                        <b>Aturan Utama:</b> Hanya suku-suku yang <u>SEJENIS</u> yang bisa dijumlahkan atau dikurangkan!
+                    </p>
+                    <div class="bg-slate-950/80 p-3.5 rounded-xl text-xs font-mono border border-slate-800 space-y-1">
+                        <div>(3x + 5) + (2x + 7) = (3x + 2x) + (5 + 7) = <b>5x + 12</b></div>
+                        <div class="text-rose-300 pt-1">⚠️ Jebakan Minus: -(2p - 7) menjadi -2p + 7</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN: MISSION GAME (LEVELS 1-5) -->
+        <section id="game-screen" class="screen-view hidden space-y-6">
+            <!-- Progress Tracker -->
+            <div class="detective-card p-4 rounded-2xl border border-slate-700/80">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
+                    <span id="level-title" class="text-amber-400 flex items-center gap-2">
+                        <i data-lucide="shield" class="w-4 h-4"></i> LEVEL 1: Mengubah Cerita Rahasia
+                    </span>
+                    <span id="level-indicator" class="text-slate-400">Misi 1 dari 5</span>
+                </div>
+                <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-emerald-400 to-cyan-400 w-1/5 transition-all duration-500"></div>
+                </div>
+            </div>
+
+            <!-- Level Dynamic Container -->
+            <div id="level-container" class="detective-card p-6 sm:p-8 rounded-3xl border border-slate-700 min-h-[380px] flex flex-col justify-between">
+                <!-- Interactive content rendered by JS -->
+            </div>
+
+            <!-- Bottom Navigation Controls -->
+            <div class="flex items-center justify-between pt-2">
+                <button id="prev-btn" onclick="changeLevel(-1)" class="px-5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 font-semibold text-sm flex items-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed border border-slate-700/80">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i> Misi Sebelumnya
+                </button>
+                
+                <button onclick="showScreen('home-screen')" class="p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-400 hover:text-white transition border border-slate-700/80" title="Beranda">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                </button>
+
+                <button id="next-btn" onclick="changeLevel(1)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition shadow-lg shadow-amber-500/20">
+                    Misi Selanjutnya <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN: KUIS KILAT -->
+        <section id="quiz-screen" class="screen-view hidden space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="font-heading text-2xl font-bold text-emerald-400">⚡ Kuis Kilat Detektif</h2>
+                    <p class="text-sm text-slate-400">Uji Keahlianmu dalam 10 Soal Evaluasi Cepat</p>
+                </div>
+                <button onclick="showScreen('home-screen')" class="px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 text-sm font-semibold flex items-center gap-2 border border-slate-700">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Keluar Kuis
+                </button>
+            </div>
+
+            <div id="quiz-box" class="detective-card p-6 sm:p-8 rounded-3xl space-y-6">
+                <!-- Quiz dynamically populated -->
+            </div>
+
+            <div id="quiz-summary-card" class="hidden detective-card p-6 rounded-3xl border border-emerald-500/40 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-heading text-xl font-bold text-emerald-400">📊 Laporan Skor Kuis Kilat</h3>
+                    <span id="quiz-badge-tag" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/40">Gelar</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                        <div class="text-xs text-slate-400">Skor Akhir</div>
+                        <div id="qz-score-val" class="text-2xl font-bold text-amber-400">0</div>
+                    </div>
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                        <div class="text-xs text-slate-400">Jumlah Benar</div>
+                        <div id="qz-correct-val" class="text-2xl font-bold text-emerald-400">0</div>
+                    </div>
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                        <div class="text-xs text-slate-400">Jumlah Salah</div>
+                        <div id="qz-wrong-val" class="text-2xl font-bold text-rose-400">0</div>
+                    </div>
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                        <div class="text-xs text-slate-400">Persentase</div>
+                        <div id="qz-percent-val" class="text-2xl font-bold text-blue-400">0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN: KASUS HOTS -->
+        <section id="hots-screen" class="screen-view hidden space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="font-heading text-2xl font-bold text-purple-400">🕵️‍♂️ Kasus Misteri HOTS</h2>
+                    <p class="text-sm text-slate-400">Penyelesaian Masalah Nyata Berbasis Aljabar Tingkat Tinggi</p>
+                </div>
+                <button onclick="showScreen('home-screen')" class="px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 text-sm font-semibold flex items-center gap-2 border border-slate-700">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6" id="hots-cases-container">
+                <!-- HOTS cases populated dynamically -->
+            </div>
+        </section>
+
+        <!-- SCREEN: LKPD DIGITAL -->
+        <section id="lkpd-screen" class="screen-view hidden space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="font-heading text-2xl font-bold text-rose-400">📋 LKPD Digital Aljabar</h2>
+                    <p class="text-sm text-slate-400">Lembar Kerja Peserta Didik Interaktif</p>
+                </div>
+                <button onclick="showScreen('home-screen')" class="px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 text-sm font-semibold flex items-center gap-2 border border-slate-700">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali
+                </button>
+            </div>
+
+            <!-- Kartu Hasil Skor LKPD -->
+            <div id="lkpd-score-board" class="hidden detective-card p-6 rounded-3xl border border-rose-500/40 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2.5 rounded-2xl bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                            <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl font-bold text-rose-400">Laporan Hasil LKPD Digital</h3>
+                            <p id="lkpd-student-info" class="text-xs text-slate-300">Siswa: - | Kelas: -</p>
+                        </div>
+                    </div>
+                    <span id="lkpd-status-badge" class="px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/40">
+                        ✅ Selesai Dikerjakan
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                        <div class="text-xs text-slate-400">Nilai LKPD</div>
+                        <div id="lkpd-score-num" class="text-3xl font-extrabold text-amber-400">0</div>
+                    </div>
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                        <div class="text-xs text-slate-400">Jawaban Benar</div>
+                        <div id="lkpd-correct-num" class="text-3xl font-extrabold text-emerald-400">0</div>
+                    </div>
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                        <div class="text-xs text-slate-400">Jawaban Salah</div>
+                        <div id="lkpd-wrong-num" class="text-3xl font-extrabold text-rose-400">0</div>
+                    </div>
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                        <div class="text-xs text-slate-400">Persentase</div>
+                        <div id="lkpd-percent-num" class="text-3xl font-extrabold text-blue-400">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detective-card p-6 sm:p-8 rounded-3xl space-y-6">
+                <!-- Identitas -->
+                <div class="grid sm:grid-cols-3 gap-4 bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Nama Siswa</label>
+                        <input type="text" id="lkpd-nama" placeholder="Masukkan nama..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Kelas</label>
+                        <input type="text" id="lkpd-kelas" placeholder="Contoh: VII-A" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">No. Absen</label>
+                        <input type="text" id="lkpd-absen" placeholder="Nomor absen..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-400">
+                    </div>
+                </div>
+
+                <!-- Soal LKPD -->
+                <div class="space-y-6" id="lkpd-questions">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div id="lkpd-validation-msg" class="hidden p-3 rounded-xl text-xs font-semibold bg-rose-950/80 text-rose-300 border border-rose-700">
+                    ⚠️ Silakan lengkapi Nama dan Kelas terlebih dahulu sebelum memeriksa jawaban!
+                </div>
+
+                <div class="pt-4 flex justify-end">
+                    <button onclick="checkLKPD()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 text-white font-bold text-sm shadow-lg flex items-center gap-2 transition transform active:scale-95">
+                        <i data-lucide="check-circle" class="w-5 h-5"></i> PERIKSA JAWABAN LKPD
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN: SELESAI MISI / FINISH -->
+        <section id="finish-screen" class="screen-view hidden text-center space-y-6 py-8">
+            <div class="w-24 h-24 mx-auto rounded-full bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-6xl gold-glow pulse-slow">
+                🏆
+            </div>
+            <div class="space-y-2">
+                <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-amber-400">SELAMAT! MISI SELESAI!</h2>
+                <p class="text-lg text-slate-300">"Seluruh Kasus Aljabar Berhasil Dipecahkan!"</p>
+            </div>
+
+            <div class="max-w-md mx-auto detective-card p-6 rounded-3xl space-y-4 border border-amber-500/40">
+                <div class="text-xs text-slate-400 uppercase tracking-widest font-semibold">Gelar Rahasia Diraih</div>
+                <div class="text-2xl font-bold text-emerald-400 font-heading" id="final-badge-title">MASTER DETEKTIF ALJABAR</div>
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                        <div class="text-xs text-slate-400">Total Poin Game</div>
+                        <div class="text-2xl font-bold text-amber-400" id="final-score">0</div>
+                    </div>
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                        <div class="text-xs text-slate-400">Lencana Misi</div>
+                        <div class="text-2xl">🏅 DETEKTIF</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+                <button onclick="startMission()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> ULANGI MISI
+                </button>
+                <button onclick="showScreen('quiz-screen')" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg">
+                    <i data-lucide="zap" class="w-4 h-4"></i> KERJAKAN KUIS KILAT
+                </button>
+                <button onclick="showScreen('home-screen')" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm flex items-center gap-2">
+                    <i data-lucide="home" class="w-4 h-4"></i> KEMBALI KE BERANDA
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/80 backdrop-blur-md py-4 text-center text-xs text-slate-500 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>&copy; 2026 Media Pembelajaran Matematika SMP Kelas 7 - Detektif Aljabar</div>
+            <div>Dirancang dengan 💡 oleh <span class="text-slate-400 font-medium">Edi Prianto, S.Pd</span></div>
+        </div>
+    </footer>
+
+    <!-- MODAL: PETUNJUK -->
+    <div id="guide-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="detective-card max-w-lg w-full p-6 rounded-3xl space-y-4 border border-slate-700 relative">
+            <button onclick="closeModal('guide-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-amber-500/20 text-amber-400 rounded-xl">
+                    <i data-lucide="compass" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xl text-amber-400">Petunjuk Pembelajaran</h3>
+            </div>
+            <div class="text-sm text-slate-300 space-y-2 leading-relaxed max-h-96 overflow-y-auto pr-2">
+                <p> Selamat datang dalam akademi <b>Detektif Aljabar</b>! Berikut adalah aturan petualanganmu:</p>
+                <ul class="list-disc list-inside space-y-1">
+                    <li> Selesaikan <b>5 Misi Utama</b> secara bertahap untuk memahami konsep Aljabar.</li>
+                    <li> Setiap jawaban yang benar memberikan <b>+10 Poin</b>. Menyelesaikan level memberi <b>Bonus +20 Poin</b>.</li>
+                    <li> Tekan setiap elemen matematika interaktif untuk menemukan pesan atau petunjuk rahasia.</li>
+                    <li> Setelah menyelesaikan 5 misi, kamu bisa menguji kemampuan di <b>Kuis Kilat</b> & <b>Tantangan HOTS</b>.</li>
+                    <li> Kerjakan <b>LKPD Digital</b> untuk lembar tugas latihan resmi.</li>
+                </ul>
+            </div>
+            <button onclick="closeModal('guide-modal')" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+                Saya Mengerti, Siap Bertugas!
+            </button>
+        </div>
+    </div>
+
+    <!-- AUDIO SYSTEM (Synthesized Web Audio API - Sound effects & BGM) -->
+    <script>
+        // Web Audio API Sound Generator
+        let audioCtx = null;
+        let isSoundOn = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (!isSoundOn) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.exponentialRampToValueAtTime(880, now + 0.15); // A5
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, now); // A3
+                osc.frequency.setValueAtTime(164.81, now + 0.1); // E3
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                osc.start(now);
+                osc.stop(now + 0.35);
+            } else if (type === 'click') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(400, now);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            } else if (type === 'win') {
+                const notes = [440, 554.37, 659.25, 880];
+                notes.forEach((freq, i) => {
+                    const oscW = audioCtx.createOscillator();
+                    const gainW = audioCtx.createGain();
+                    oscW.connect(gainW);
+                    gainW.connect(audioCtx.destination);
+                    oscW.frequency.setValueAtTime(freq, now + i * 0.1);
+                    gainW.gain.setValueAtTime(0.15, now + i * 0.1);
+                    gainW.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.25);
+                    oscW.start(now + i * 0.1);
+                    oscW.stop(now + i * 0.1 + 0.25);
+                });
+            }
+        }
+
+        function toggleSound() {
+            isSoundOn = !isSoundOn;
+            const icon = document.getElementById('sound-icon');
+            if (isSoundOn) {
+                icon.setAttribute('data-lucide', 'volume-2');
+                playSound('click');
+            } else {
+                icon.setAttribute('data-lucide', 'volume-x');
+            }
+            lucide.createIcons();
+        }
+    </script>
+
+    <!-- CORE APPLICATION LOGIC -->
+    <script>
+        // GLOBAL GAME STATE
+        let score = 0;
+        let currentLevel = 1;
+        const totalLevels = 5;
+
+        // STATE LEVEL DATA
+        const level1Data = [
+            {
+                story: "🕵️ Budi mempunyai kelereng sebanyak k. Kemudian ia mendapat 10 kelereng lagi dari kakaknya.",
+                question: "Pilihlah bentuk aljabar yang paling tepat menggambarkan jumlah kelereng Budi!",
+                options: ["10k", "k + 10", "k - 10", "10 / k"],
+                correct: 1,
+                explanation: "Kata 'mendapat lagi' berarti dijumlahkan (+). Jadi k + 10."
+            },
+            {
+                story: "🕵️ Ibu membawa x buah apel ke pasar. Ternyata 4 buah apel busuk dan dibuang.",
+                question: "Bentuk aljabar untuk sisa apel Ibu yang masih bagus adalah...",
+                options: ["x - 4", "4x", "x + 4", "4 - x"],
+                correct: 0,
+                explanation: "Sisa apel yang dibuang berkurang (-). Jadi x - 4."
+            },
+            {
+                story: "🕵️ Santi membeli 3 kotak pensil. Jika setiap kotak berisi y pensil.",
+                question: "Berapa banyak seluruh pensil yang dibeli Santi?",
+                options: ["y + 3", "y - 3", "3y", "y / 3"],
+                correct: 2,
+                explanation: "3 kotak masing-masing y pensil berarti 3 dikali y = 3y."
+            }
+        ];
+        let l1Idx = 0;
+
+        const level3Pairs = [
+            { id: 1, text: "5x", matchId: 101, label: "7x" },
+            { id: 2, text: "2a²", matchId: 102, label: "-3a²" },
+            { id: 3, text: "4y", matchId: 103, label: "-9y" },
+            { id: 4, text: "3x²", matchId: 104, label: "8x²" }
+        ];
+
+        let selectedPairA = null;
+        let matchedPairs = [];
+
+        // INITIALIZATION
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+            updateStats();
+        });
+
+        // SCREEN NAVIGATION
+        function showScreen(screenId) {
+            playSound('click');
+            document.querySelectorAll('.screen-view').forEach(s => s.classList.add('hidden'));
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (screenId === 'quiz-screen') loadQuiz();
+            if (screenId === 'hots-screen') loadHOTS();
+            if (screenId === 'lkpd-screen') loadLKPD();
+        }
+
+        function openModal(modalId) {
+            playSound('click');
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            playSound('click');
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function updateStats() {
+            document.getElementById('nav-score').innerText = score;
+            let badge = "Pemula";
+            if (score >= 150) badge = "Master Detektif 🏆";
+            else if (score >= 90) badge = "Detektif Handal ⭐";
+            else if (score >= 40) badge = "Detektif Pemula 🔎";
+            document.getElementById('nav-badge').innerText = badge;
+        }
+
+        function addScore(pts) {
+            score += pts;
+            updateStats();
+        }
+
+        // START GAME MISSIONS
+        function startMission() {
+            currentLevel = 1;
+            l1Idx = 0;
+            matchedPairs = [];
+            showScreen('game-screen');
+            loadLevel();
+        }
+
+        function changeLevel(delta) {
+            currentLevel += delta;
+            if (currentLevel < 1) currentLevel = 1;
+            if (currentLevel > totalLevels) {
+                finishAllMissions();
+                return;
+            }
+            loadLevel();
+        }
+
+        function loadLevel() {
+            playSound('click');
+            const container = document.getElementById('level-container');
+            const title = document.getElementById('level-title');
+            const indicator = document.getElementById('level-indicator');
+            const progressBar = document.getElementById('progress-bar');
+            const prevBtn = document.getElementById('prev-btn');
+
+            prevBtn.disabled = (currentLevel === 1);
+            indicator.innerText = `Misi ${currentLevel} dari ${totalLevels}`;
+            progressBar.style.width = `${(currentLevel / totalLevels) * 100}%`;
+
+            if (currentLevel === 1) {
+                title.innerHTML = `<i data-lucide="scroll"></i> LEVEL 1: Mengubah Cerita Menjadi Kode Rahasia`;
+                renderLevel1(container);
+            } else if (currentLevel === 2) {
+                title.innerHTML = `<i data-lucide="microscope"></i> LEVEL 2: Anatomi Aljabar Interaktif`;
+                renderLevel2(container);
+            } else if (currentLevel === 3) {
+                title.innerHTML = `<i data-lucide="git-merge"></i> LEVEL 3: Jodohkan Suku Sejenis`;
+                renderLevel3(container);
+            } else if (currentLevel === 4) {
+                title.innerHTML = `<i data-lucide="plus-circle"></i> LEVEL 4: Operasi Penjumlahan Aljabar`;
+                renderLevel4(container);
+            } else if (currentLevel === 5) {
+                title.innerHTML = `<i data-lucide="minus-circle"></i> LEVEL 5: Operasi Pengurangan & Jebakan Minus`;
+                renderLevel5(container);
+            }
+            lucide.createIcons();
+        }
+
+        // ================= LEVEL 1 LOGIC =================
+        function renderLevel1(container) {
+            const data = level1Data[l1Idx];
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="bg-amber-500/10 border border-amber-500/30 p-4 rounded-2xl flex items-start gap-3">
+                        <span class="text-3xl">🕵️</span>
+                        <div>
+                            <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">Kasus Cerita #${l1Idx + 1}</div>
+                            <p class="text-slate-200 text-sm sm:text-base leading-relaxed font-medium">${data.story}</p>
+                        </div>
+                    </div>
+
+                    <div class="text-sm font-semibold text-slate-300">${data.question}</div>
+
+                    <div class="grid sm:grid-cols-2 gap-3" id="l1-options">
+                        ${data.options.map((opt, i) => `
+                            <button onclick="checkL1Answer(${i})" class="p-4 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-amber-400 font-mono text-center text-lg text-amber-300 transition transform active:scale-95 shadow-md">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div id="l1-feedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+                </div>
+            `;
+        }
+
+        function checkL1Answer(idx) {
+            const data = level1Data[l1Idx];
+            const feedback = document.getElementById('l1-feedback');
+            feedback.classList.remove('hidden', 'bg-emerald-950/80', 'bg-rose-950/80', 'text-emerald-300', 'text-rose-300', 'border-emerald-700', 'border-rose-700');
+            
+            if (idx === data.correct) {
+                playSound('correct');
+                addScore(10);
+                feedback.classList.add('bg-emerald-950/80', 'text-emerald-300', 'border', 'border-emerald-700');
+                feedback.innerHTML = `✅ <b>BENAR!</b> ${data.explanation} (+10 Poin)`;
+                setTimeout(() => {
+                    l1Idx++;
+                    if (l1Idx < level1Data.length) {
+                        renderLevel1(document.getElementById('level-container'));
+                    } else {
+                        addScore(20); // Level completion bonus
+                        feedback.innerHTML += `<div class="mt-2 text-amber-400 font-bold">🎉 Selamat! Misi Level 1 Tuntas! (+20 Bonus Poin) Klik Misi Selanjutnya.</div>`;
+                    }
+                }, 1500);
+            } else {
+                playSound('wrong');
+                feedback.classList.add('bg-rose-950/80', 'text-rose-300', 'border', 'border-rose-700');
+                feedback.innerHTML = `❌ <b>BELUM TEPAT.</b> Coba analisis kembali cerita di atas!`;
+            }
+        }
+
+        // ================= LEVEL 2 LOGIC =================
+        function renderLevel2(container) {
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <p class="text-sm text-slate-300">Klik setiap komponen bentuk aljabar <b><span class="text-amber-400">5x + 2</span></b> di bawah ini untuk menyelidiki fungsinya!</p>
+
+                    <div class="flex items-center justify-center gap-2 font-mono text-4xl sm:text-5xl bg-slate-950/90 p-6 rounded-2xl border border-slate-800 my-4 select-none shadow-inner">
+                        <button onclick="inspectAnatomy('koefisien')" class="px-3 py-2 rounded-xl hover:bg-rose-500/20 text-rose-400 border border-transparent hover:border-rose-500 transition">5</button>
+                        <button onclick="inspectAnatomy('variabel')" class="px-3 py-2 rounded-xl hover:bg-emerald-500/20 text-emerald-400 border border-transparent hover:border-emerald-500 transition">x</button>
+                        <span class="text-slate-500">+</span>
+                        <button onclick="inspectAnatomy('konstanta')" class="px-3 py-2 rounded-xl hover:bg-amber-500/20 text-amber-400 border border-transparent hover:border-amber-500 transition">2</button>
+                    </div>
+
+                    <div id="anatomy-info" class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-sm leading-relaxed text-slate-300 min-h-[80px]">
+                        💡 <i>Petunjuk: Klik angka 5, huruf x, atau angka 2 di atas!</i>
+                    </div>
+
+                    <div class="border-t border-slate-800 pt-4 space-y-3">
+                        <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">Latihan Identifikasi Cepat</div>
+                        <p class="text-sm text-slate-300">Pada bentuk aljabar <b>8a - 4</b>, manakah yang merupakan <b>Variabel</b>?</p>
+                        <div class="flex gap-3">
+                            <button onclick="checkL2Mini('8')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-sm font-mono text-slate-200 border border-slate-700">8</button>
+                            <button onclick="checkL2Mini('a')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-sm font-mono text-emerald-400 font-bold border border-slate-700">a</button>
+                            <button onclick="checkL2Mini('-4')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-sm font-mono text-slate-200 border border-slate-700">-4</button>
+                        </div>
+                        <div id="l2-feedback" class="text-xs font-semibold"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function inspectAnatomy(type) {
+            playSound('click');
+            const info = document.getElementById('anatomy-info');
+            if (type === 'koefisien') {
+                info.innerHTML = `<span class="text-rose-400 font-bold">5 adalah KOEFISIEN:</span> Angka pengali yang berada di depan variabel.`;
+            } else if (type === 'variabel') {
+                info.innerHTML = `<span class="text-emerald-400 font-bold">x adalah VARIABEL:</span> Lambang/huruf pengganti suatu nilai yang belum diketahui secara pasti.`;
+            } else if (type === 'konstanta') {
+                info.innerHTML = `<span class="text-amber-400 font-bold">2 adalah KONSTANTA:</span> Suku berupa angka tetap yang tidak memiliki variabel terikat.`;
+            }
+        }
+
+        function checkL2Mini(val) {
+            const fb = document.getElementById('l2-feedback');
+            if (val === 'a') {
+                playSound('correct');
+                addScore(10);
+                fb.className = "text-xs font-semibold text-emerald-400";
+                fb.innerText = "✅ Tepat Sekali! 'a' adalah variabel. (+10 Poin)";
+            } else {
+                playSound('wrong');
+                fb.className = "text-xs font-semibold text-rose-400";
+                fb.innerText = "❌ Kurang tepat. 'a' adalah huruf pengganti (variabel).";
+            }
+        }
+
+        // ================= LEVEL 3 LOGIC =================
+        function renderLevel3(container) {
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <p class="text-sm text-slate-300">Jodohkan suku-suku berikut yang <b>SEJENIS</b> (mempunyai variabel dan pangkat yang sama persis)!</p>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Kolom A -->
+                        <div class="space-y-3">
+                            <div class="text-xs font-bold text-amber-400 uppercase text-center">Kelompok A</div>
+                            ${level3Pairs.map(p => `
+                                <button id="btn-pair-${p.id}" onclick="selectPair('${p.id}', 'A')" class="w-full p-3 rounded-xl bg-slate-950/90 border border-slate-800 font-mono text-lg text-amber-300 hover:border-amber-400 transition shadow-md">
+                                    ${p.text}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <!-- Kolom B -->
+                        <div class="space-y-3">
+                            <div class="text-xs font-bold text-emerald-400 uppercase text-center">Kelompok B</div>
+                            ${level3Pairs.map(p => `
+                                <button id="btn-pair-${p.matchId}" onclick="selectPair('${p.matchId}', 'B')" class="w-full p-3 rounded-xl bg-slate-950/90 border border-slate-800 font-mono text-lg text-emerald-300 hover:border-emerald-400 transition shadow-md">
+                                    ${p.label}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div id="l3-feedback" class="p-3 rounded-xl text-xs font-medium text-center min-h-[40px]">
+                        Klik 1 suku di Left/Kelompok A lalu klik pasangan sejenisnya di Kelompok B!
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectPair(id, group) {
+            playSound('click');
+            id = parseInt(id);
+            const fb = document.getElementById('l3-feedback');
+
+            if (group === 'A') {
+                selectedPairA = id;
+                document.querySelectorAll('[id^="btn-pair-"]').forEach(b => b.classList.remove('ring-2', 'ring-amber-400'));
+                document.getElementById(`btn-pair-${id}`).classList.add('ring-2', 'ring-amber-400');
+                fb.innerText = `Pilih pasangan sejenis dari Kelompok B untuk ${level3Pairs.find(p=>p.id===id).text}`;
+            } else if (group === 'B' && selectedPairA) {
+                const itemA = level3Pairs.find(p => p.id === selectedPairA);
+                if (itemA && itemA.matchId === id) {
+                    playSound('correct');
+                    addScore(10);
+                    matchedPairs.push(selectedPairA);
+                    document.getElementById(`btn-pair-${selectedPairA}`).classList.add('bg-emerald-900/50', 'border-emerald-500', 'opacity-50');
+                    document.getElementById(`btn-pair-${selectedPairA}`).disabled = true;
+                    document.getElementById(`btn-pair-${id}`).classList.add('bg-emerald-900/50', 'border-emerald-500', 'opacity-50');
+                    document.getElementById(`btn-pair-${id}`).disabled = true;
+                    
+                    fb.className = "p-3 rounded-xl text-xs font-semibold text-center bg-emerald-950/80 text-emerald-300 border border-emerald-700";
+                    fb.innerHTML = `✅ <b>BENAR!</b> Variabel dan pangkatnya sama! (+10 Poin)`;
+                    selectedPairA = null;
+
+                    if (matchedPairs.length === level3Pairs.length) {
+                        addScore(20);
+                        fb.innerHTML += ` <span class="text-amber-400 block mt-1 font-bold">🎉 Luar biasa! Semua suku sejenis berhasil dijodohkan! (+20 Bonus)</span>`;
+                    }
+                } else {
+                    playSound('wrong');
+                    fb.className = "p-3 rounded-xl text-xs font-semibold text-center bg-rose-950/80 text-rose-300 border border-rose-700";
+                    fb.innerHTML = `❌ <b>Belum Tepat.</b> Perhatikan variabel dan pangkatnya!`;
+                }
+            }
+        }
+
+        // ================= LEVEL 4 LOGIC =================
+        function renderLevel4(container) {
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="bg-blue-500/10 border border-blue-500/30 p-4 rounded-2xl text-xs sm:text-sm text-slate-200">
+                        <b>📌 Aturan Operasi:</b> Penjumlahan hanya dapat dilakukan antar <span class="text-amber-400 font-bold">Suku Sejenis</span>!
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="text-sm font-semibold text-slate-300">Selesaikan Penjumlahan Berikut:</div>
+                        <div class="bg-slate-950 p-4 rounded-2xl font-mono text-xl text-center text-amber-300 border border-slate-800 shadow-inner">
+                            (3x + 5) + (2x + 7)
+                        </div>
+
+                        <!-- Interactive Steps -->
+                        <div class="space-y-2 pt-2">
+                            <div class="text-xs text-slate-400 font-bold">Langkah 1: Kelompokkan suku sejenis</div>
+                            <div class="bg-slate-950/60 p-3 rounded-xl font-mono text-sm text-slate-300 border border-slate-800">
+                                = (3x + 2x) + (5 + 7)
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="text-xs text-slate-400 font-bold">Langkah 2: Jumlahkan koefisien & konstanta</div>
+                            <div class="flex gap-2 items-center">
+                                <input type="text" id="l4-ans" placeholder="Ketik hasil akhir (cth: 5x + 12)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 font-mono text-sm text-slate-100 focus:outline-none focus:border-amber-400">
+                                <button onclick="checkL4()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm">Cek</button>
+                            </div>
+                        </div>
+
+                        <div id="l4-feedback" class="text-xs font-semibold"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkL4() {
+            const input = document.getElementById('l4-ans').value.replace(/\s+/g, '').toLowerCase();
+            const fb = document.getElementById('l4-feedback');
+            if (input === '5x+12') {
+                playSound('correct');
+                addScore(30);
+                fb.className = "text-xs font-semibold text-emerald-400";
+                fb.innerHTML = "✅ <b>SANGAT PRESISI!</b> (3x + 2x = 5x) dan (5 + 7 = 12) 👉 <b>5x + 12</b> (+30 Poin)";
+            } else {
+                playSound('wrong');
+                fb.className = "text-xs font-semibold text-rose-400";
+                fb.innerHTML = "❌ Kurang pas. Pastikan menuliskan format: <b>5x + 12</b>";
+            }
+        }
+
+        // ================= LEVEL 5 LOGIC =================
+        function renderLevel5(container) {
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="bg-rose-500/10 border border-rose-500/30 p-4 rounded-2xl text-xs sm:text-sm text-slate-200">
+                        <b class="text-rose-400">⚠️ Waspada Jebakan Tanda Minus!</b><br>
+                        Tanda minus di depan kurung akan <b>mengubah semua tanda</b> suku di dalam kurung tersebut!
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-2xl font-mono text-xl text-center text-amber-300 border border-slate-800 shadow-inner">
+                        (7p + 2) - (2p - 7)
+                    </div>
+
+                    <div class="space-y-3">
+                        <button onclick="toggleMinusTrap()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 border border-slate-700">
+                            <i data-lucide="eye" class="w-4 h-4 text-amber-400"></i> Simulasikan Perubahan Tanda Minus
+                        </button>
+
+                        <div id="minus-sim" class="hidden bg-slate-950/90 p-4 rounded-xl font-mono text-sm space-y-1 text-slate-300 border border-slate-800">
+                            <div>1. Buka kurung pertama: <span class="text-amber-300">7p + 2</span></div>
+                            <div>2. Jebakan minus bekerja: <span class="text-rose-400">-(2p) 👉 -2p</span> dan <span class="text-emerald-400">-(-7) 👉 +7</span></div>
+                            <div class="pt-1 font-bold text-slate-100">= 7p + 2 - 2p + 7</div>
+                            <div class="font-bold text-amber-400">= (7p - 2p) + (2 + 7) = 5p + 9</div>
+                        </div>
+
+                        <div class="pt-2">
+                            <label class="block text-xs text-slate-400 font-bold mb-1">Hasil Akhir Pengurangan Di Atas Adalah:</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="l5-ans" placeholder="Masukkan hasil (cth: 5p + 9)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 font-mono text-sm text-slate-100 focus:outline-none focus:border-amber-400">
+                                <button onclick="checkL5()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm">Selesai</button>
+                            </div>
+                        </div>
+                        <div id="l5-feedback" class="text-xs font-semibold"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleMinusTrap() {
+            playSound('click');
+            const sim = document.getElementById('minus-sim');
+            sim.classList.toggle('hidden');
+        }
+
+        function checkL5() {
+            const input = document.getElementById('l5-ans').value.replace(/\s+/g, '').toLowerCase();
+            const fb = document.getElementById('l5-feedback');
+            if (input === '5p+9') {
+                playSound('correct');
+                addScore(30);
+                fb.className = "text-xs font-semibold text-emerald-400";
+                fb.innerHTML = "🏆 <b>Luar Biasa!</b> Kamu berhasil melewati Jebakan Minus! Hasil: <b>5p + 9</b> (+30 Poin)";
+            } else {
+                playSound('wrong');
+                fb.className = "text-xs font-semibold text-rose-400";
+                fb.innerHTML = "❌ Ingat: -(-7) menjadi +7. Hasil yang benar: <b>5p + 9</b>";
+            }
+        }
+
+        function finishAllMissions() {
+            playSound('win');
+            addScore(50); // Final Bonus
+            document.getElementById('final-score').innerText = score;
+            showScreen('finish-screen');
+        }
+
+        // ================= KUIS KILAT =================
+        const quizQuestions = [
+            { q: "Pada bentuk aljabar 4x + 9, manakah yang merupakan konstanta?", opt: ["4", "x", "9", "4x"], ans: 2, exp: "Konstanta adalah angka tanpa variabel, yaitu 9." },
+            { q: "Berapakah koefisien dari variabel y pada bentuk 7 - 3y?", opt: ["7", "3", "-3", "y"], ans: 2, exp: "Koefisien di depan y beserta tandanya adalah -3." },
+            { q: "Manakah pasangan suku yang SEJENIS berikut ini?", opt: ["3x dan 3y", "5a² dan 2a²", "4m dan 4m²", "2p dan 3q"], ans: 1, exp: "5a² dan 2a² memiliki variabel 'a' dan pangkat '2' yang sama." },
+            { q: "Bentuk aljabar x² + 2x - 5 tergolong ke dalam jenis...", opt: ["Monomial", "Binomial", "Trinomial", "Polinomial 4 suku"], ans: 2, exp: "Terdiri dari 3 suku yaitu x², 2x, dan -5 (Trinomial)." },
+            { q: "Bentuk sederhana dari (4a + 3b) + (2a - 5b) adalah...", opt: ["6a - 2b", "6a + 8b", "2a - 2b", "6a + 2b"], ans: 0, exp: "4a + 2a = 6a, dan 3b - 5b = -2b 👉 6a - 2b." },
+            { q: "Hasil dari (9x - 4) - (3x + 2) adalah...", opt: ["6x - 2", "6x - 6", "12x - 6", "6x + 2"], ans: 1, exp: "9x - 3x = 6x, dan -4 - 2 = -6 👉 6x - 6." },
+            { q: "Rani membeli 5 bungkus mi (m) dan 2 botol air (a). Bentuk aljabar total belanjaan Rani adalah...", opt: ["5m + 2a", "7ma", "5a + 2m", "10ma"], ans: 0, exp: "5 bungkus mi (5m) ditambah 2 botol air (2a) = 5m + 2a." },
+            { q: "Banyaknya suku pada bentuk aljabar 2x - 3y + 4z - 8 adalah...", opt: ["2", "3", "4", "5"], ans: 2, exp: "Suku-sukunya: 2x, -3y, 4z, dan -8 (Total 4 suku)." },
+            { q: "Jika x = 3, maka nilai dari bentuk aljabar 2x + 5 adalah...", opt: ["8", "11", "13", "10"], ans: 1, exp: "2(3) + 5 = 6 + 5 = 11." },
+            { q: "Bentuk sederhana dari 3(2x + 4) adalah...", opt: ["6x + 4", "5x + 7", "6x + 12", "6x - 12"], ans: 2, exp: "Perkalian suku: 3 * 2x + 3 * 4 = 6x + 12." }
+        ];
+
+        let quizAnswers = Array(10).fill(null);
+
+        function loadQuiz() {
+            document.getElementById('quiz-summary-card').classList.add('hidden');
+            const box = document.getElementById('quiz-box');
+            box.innerHTML = `
+                <div class="space-y-6">
+                    ${quizQuestions.map((q, idx) => `
+                        <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-800 space-y-3">
+                            <div class="text-xs font-bold text-amber-400">Soal Nomor #${idx + 1}</div>
+                            <div class="text-sm sm:text-base text-slate-200 font-medium">${q.q}</div>
+                            <div class="grid sm:grid-cols-2 gap-2">
+                                ${q.opt.map((o, oIdx) => `
+                                    <button onclick="selectQuizAns(${idx}, ${oIdx})" id="q-${idx}-opt-${oIdx}" class="p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 text-left text-xs sm:text-sm text-slate-300 font-mono transition">
+                                        ${String.fromCharCode(65 + oIdx)}. ${o}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div id="q-exp-${idx}" class="hidden p-3 rounded-xl text-xs"></div>
+                        </div>
+                    `).join('')}
+
+                    <button onclick="submitQuiz()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 font-bold text-base shadow-lg">
+                        SUBMIT JAWABAN KUIS
+                    </button>
+                </div>
+            `;
+        }
+
+        function selectQuizAns(qIdx, oIdx) {
+            playSound('click');
+            quizAnswers[qIdx] = oIdx;
+            for (let i = 0; i < 4; i++) {
+                const b = document.getElementById(`q-${qIdx}-opt-${i}`);
+                if (b) b.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-500/10');
+            }
+            document.getElementById(`q-${qIdx}-opt-${oIdx}`).classList.add('ring-2', 'ring-amber-400', 'bg-amber-500/10');
+        }
+
+        function submitQuiz() {
+            let correctCount = 0;
+            quizQuestions.forEach((q, idx) => {
+                const expBox = document.getElementById(`q-exp-${idx}`);
+                expBox.classList.remove('hidden');
+                if (quizAnswers[idx] === q.ans) {
+                    correctCount++;
+                    expBox.className = "p-3 rounded-xl text-xs bg-emerald-950/80 text-emerald-300 border border-emerald-800";
+                    expBox.innerHTML = `✅ <b>BENAR!</b> ${q.exp}`;
+                } else {
+                    expBox.className = "p-3 rounded-xl text-xs bg-rose-950/80 text-rose-300 border border-rose-800";
+                    expBox.innerHTML = `❌ <b>SALAH.</b> Jawaban benar: ${String.fromCharCode(65 + q.ans)}. ${q.exp}`;
+                }
+            });
+
+            const scoreQuiz = correctCount * 10;
+            playSound(scoreQuiz >= 70 ? 'win' : 'wrong');
+            
+            let category = "🧩 Perlu Latihan Lagi";
+            if (scoreQuiz >= 90) category = "🏆 Master Detektif Aljabar";
+            else if (scoreQuiz >= 80) category = "⭐ Detektif Hebat";
+            else if (scoreQuiz >= 70) category = "🔎 Detektif Pemula";
+
+            // Update & Show Summary Card
+            document.getElementById('qz-score-val').innerText = scoreQuiz;
+            document.getElementById('qz-correct-val').innerText = correctCount;
+            document.getElementById('qz-wrong-val').innerText = 10 - correctCount;
+            document.getElementById('qz-percent-val').innerText = `${scoreQuiz}%`;
+            document.getElementById('quiz-badge-tag').innerText = category;
+            
+            const summaryCard = document.getElementById('quiz-summary-card');
+            summaryCard.classList.remove('hidden');
+            summaryCard.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ================= KASUS HOTS =================
+        const hotsData = [
+            {
+                title: "Kasus 1: Perkebunan Apel Pak Budi",
+                desc: "Seorang pedagang memiliki x apel. Kemudian ia membeli 15 apel lagi dan berhasil menjual 8 apel pada siang hari.",
+                question: "Tuliskan bentuk aljabar sederhana yang menunjukkan jumlah sisa apel pedagang tersebut!",
+                hint: "Gunakan penjumlahan untuk beli lagi dan pengurangan untuk apel yang terjual.",
+                answer: "x + 7"
+            },
+            {
+                title: "Kasus 2: Keliling Lapangan Investigasi",
+                desc: "Sebuah lapangan berbentuk persegi panjang memiliki panjang (2x + 3) meter dan lebar (x + 1) meter.",
+                question: "Tentukan bentuk aljabar untuk Keliling lapangan tersebut! (K = 2p + 2l)",
+                hint: "Keliling = 2(2x + 3) + 2(x + 1)",
+                answer: "6x + 8"
+            }
+        ];
+
+        function loadHOTS() {
+            const container = document.getElementById('hots-cases-container');
+            container.innerHTML = hotsData.map((c, i) => `
+                <div class="detective-card p-6 rounded-3xl space-y-4 border border-purple-500/30">
+                    <div class="flex items-center gap-2 text-purple-400 font-bold text-sm">
+                        <i data-lucide="file-text"></i> ${c.title}
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${c.desc}</p>
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 text-xs text-amber-300 font-medium">
+                        ❓ ${c.question}
+                    </div>
+                    <div class="space-y-2">
+                        <input type="text" id="hots-in-${i}" placeholder="Ketik jawaban aljabar..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-sm text-slate-100 font-mono focus:outline-none focus:border-purple-400">
+                        <button onclick="checkHOTS(${i})" class="w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md">VERIFIKASI KASUS</button>
+                    </div>
+                    <div id="hots-fb-${i}" class="text-xs font-semibold"></div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function checkHOTS(idx) {
+            const val = document.getElementById(`hots-in-${idx}`).value.replace(/\s+/g, '').toLowerCase();
+            const target = hotsData[idx].answer.replace(/\s+/g, '').toLowerCase();
+            const fb = document.getElementById(`hots-fb-${idx}`);
+
+            if (val === target) {
+                playSound('correct');
+                addScore(25);
+                fb.className = "text-xs font-semibold text-emerald-400";
+                fb.innerHTML = `✅ <b>KASUS TERPECAHKAN!</b> Jawaban persis: <b>${hotsData[idx].answer}</b> (+25 Poin)`;
+            } else {
+                playSound('wrong');
+                fb.className = "text-xs font-semibold text-rose-400";
+                fb.innerHTML = `❌ Belum tepat. Petunjuk: ${hotsData[idx].hint}`;
+            }
+        }
+
+        // ================= LKPD DIGITAL =================
+        const lkpdQuestionsData = [
+            { 
+                q: "1. Sebutkan koefisien dari variabel p pada bentuk aljabar: 6p - 9", 
+                accepts: ["6"],
+                exp: "Koefisien di depan variabel p adalah 6." 
+            },
+            { 
+                q: "2. Dari kelompok suku: 3a, -4b, -7a, 5b, 2c, -6. Tentukan suku yang sejenis dengan 3a!", 
+                accepts: ["-7a", "-7 a"],
+                exp: "Suku -7a memiliki variabel dan pangkat yang sama persis dengan 3a (yaitu variabel a)." 
+            },
+            { 
+                q: "3. Tentukan hasil penjumlahan aljabar: (5y + 3) + (2y + 4)", 
+                accepts: ["7y+7", "7y + 7"],
+                exp: "(5y + 2y) + (3 + 4) = 7y + 7." 
+            },
+            { 
+                q: "4. Tentukan hasil pengurangan aljabar: (8x + 10) - (3x + 4)", 
+                accepts: ["5x+6", "5x + 6"],
+                exp: "(8x - 3x) + (10 - 4) = 5x + 6." 
+            }
+        ];
+
+        let lkpdEvaluated = false;
+
+        function loadLKPD() {
+            document.getElementById('lkpd-score-board').classList.add('hidden');
+            document.getElementById('lkpd-validation-msg').classList.add('hidden');
+            lkpdEvaluated = false;
+
+            const container = document.getElementById('lkpd-questions');
+            container.innerHTML = lkpdQuestionsData.map((q, idx) => `
+                <div class="bg-slate-950/60 p-4 sm:p-5 rounded-2xl border border-slate-800 space-y-3">
+                    <div class="text-xs sm:text-sm text-slate-200 font-medium">${q.q}</div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="lkpd-q-${idx}" placeholder="Ketik jawaban aljabar..." class="w-full sm:w-2/3 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-sm text-slate-100 font-mono focus:outline-none focus:border-rose-400">
+                    </div>
+                    <div id="lkpd-feedback-${idx}" class="hidden p-3 rounded-xl text-xs font-medium"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkLKPD() {
+            const nama = document.getElementById('lkpd-nama').value.trim();
+            const kelas = document.getElementById('lkpd-kelas').value.trim();
+            const valMsg = document.getElementById('lkpd-validation-msg');
+
+            if (!nama || !kelas) {
+                playSound('wrong');
+                valMsg.classList.remove('hidden');
+                return;
+            } else {
+                valMsg.classList.add('hidden');
+            }
+
+            let correctCount = 0;
+            const ptsPerQ = 25; // 4 questions * 25 = 100 max score
+
+            lkpdQuestionsData.forEach((q, idx) => {
+                const userVal = document.getElementById(`lkpd-q-${idx}`).value.replace(/\s+/g, '').toLowerCase();
+                const fb = document.getElementById(`lkpd-feedback-${idx}`);
+                fb.classList.remove('hidden');
+
+                const isCorrect = q.accepts.some(acc => acc.replace(/\s+/g, '').toLowerCase() === userVal);
+
+                if (isCorrect) {
+                    correctCount++;
+                    fb.className = "p-3 rounded-xl text-xs font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-700";
+                    fb.innerHTML = `✅ <b>Jawaban Benar!</b> (+25 Poin) — ${q.exp}`;
+                } else {
+                    fb.className = "p-3 rounded-xl text-xs font-semibold bg-rose-950/80 text-rose-300 border border-rose-700";
+                    fb.innerHTML = `❌ <b>Jawaban Belum Tepat.</b> Kunci: <b>${q.accepts[0]}</b> — ${q.exp}`;
+                }
+            });
+
+            const lkpdScore = correctCount * ptsPerQ;
+            const wrongCount = lkpdQuestionsData.length - correctCount;
+            const percent = (correctCount / lkpdQuestionsData.length) * 100;
+
+            if (!lkpdEvaluated) {
+                addScore(lkpdScore); // Tambahkan poin ke profil detektif
+                lkpdEvaluated = true;
+            }
+
+            playSound(lkpdScore >= 75 ? 'win' : 'correct');
+
+            // Render Scoreboard
+            document.getElementById('lkpd-student-info').innerText = `Siswa: ${nama} | Kelas: ${kelas}`;
+            document.getElementById('lkpd-score-num').innerText = lkpdScore;
+            document.getElementById('lkpd-correct-num').innerText = correctCount;
+            document.getElementById('lkpd-wrong-num').innerText = wrongCount;
+            document.getElementById('lkpd-percent-num').innerText = `${percent}%`;
+
+            const scoreBoard = document.getElementById('lkpd-score-board');
+            scoreBoard.classList.remove('hidden');
+            scoreBoard.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+```
